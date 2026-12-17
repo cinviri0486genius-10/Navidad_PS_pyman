@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Py-Man Navideño: Cazador de Bugs 🎄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Lienzo de nieve cayendo en el fondo -->
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="content-wrapper">
+        <h1>🎅 Py-Man Navideño: Python 🎄</h1>
+        <p class="subtitle">¡Recolecta las galletas navideñas y depura los bugs festivos!</p>
+
+        <div class="hud">
+            <div class="hud-item">🍪 Puntos: <span id="scoreDisplay">0</span></div>
+            <div class="hud-item">❤️ Vidas: <span id="livesDisplay">3</span></div>
+            <div class="hud-item">🎁 Modo: <span id="modeDisplay">Normal</span></div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="450" height="450"></canvas>
+        </div>
+
+        <!-- Controles táctiles/clic opcionales -->
+        <div class="mobile-controls">
+            <button class="dir-btn" onclick="setNextDirection(0, -1)">⬆️</button>
+            <div class="mid-row">
+                <button class="dir-btn" onclick="setNextDirection(-1, 0)">⬅️</button>
+                <button class="dir-btn" onclick="setNextDirection(0, 1)">⬇️</button>
+                <button class="dir-btn" onclick="setNextDirection(1, 0)">➡️</button>
+            </div>
+        </div>
+
+        <button class="reset-btn" onclick="initGame()">🎄 Reiniciar Partida</button>
+    </div>
+
+    <!-- Modal de Pregunta al chocar con un Bug Navideño -->
+    <div class="modal-overlay" id="quizModal">
+        <div class="modal-box">
+            <div class="modal-badge">👹 ¡Te atrapó un Bug Navideño!</div>
+            <div class="modal-title" id="modalTopic">Depura el código para salvar tu vida</div>
+            <p id="questionText"></p>
+            <div class="code-snippet" id="codeSnippet"></div>
+            <div class="options-container" id="optionsContainer"></div>
+            <div class="feedback" id="feedbackText"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Fin de Juego -->
+    <div class="modal-overlay" id="endModal">
+        <div class="modal-box">
+            <div class="end-emoji" id="endEmoji">🎄 🏆</div>
+            <h2 id="endTitle">¡FELICES FIESTAS, GANASTE!</h2>
+            <p id="endMessage"></p>
+            <button class="reset-btn" onclick="initGame()">🎅 Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
